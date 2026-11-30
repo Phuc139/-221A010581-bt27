@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Chủ Cá Nhân - Bài Tập 27</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .profile-card {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .avatar {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #2563eb;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+            margin-bottom: 20px;
+        }
+        .info-box {
+            display: inline-block;
+            text-align: left;
+            background: #f8fafc;
+            padding: 20px 35px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            margin-top: 15px;
+        }
+        .info-box p { font-size: 1.1rem; margin: 8px 0; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>PORTFOLIO SINH VIÊN</h1>
+    <nav>
+        <ul>
+            <li><a href="trangchu27.html" class="active-nav">Trang Chủ (BT 27)</a></li>
+            <li><a href="baitap25.html">Kết quả Bài tập 25</a></li>
+            <li><a href="baitap26.html">Kết quả Bài tập 26</a></li>
+            <li><a href="index.html">Kết quả Bài tập 27 (Web Java)</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="container profile-card">
+
+    <img src="images\avatar.png" alt="Ảnh đại diện sinh viên" class="avatar" onerror="this.src='https://via.placeholder.com/160?text=Avatar'">
+    
+    <h2>THÔNG TIN SINH VIÊN THỰC HIỆN</h2>
+    
+    <div class="info-box">
+        <p><strong>Họ và tên:</strong> Huynh Thanh Phuc</p>
+        <p><strong>Mã số sinh viên:</strong> 221A010581</p>
+        <p><strong>Lớp / Học phần:</strong> Lập trình JAVA</p>
+    </div>
+
+    <div style="margin-top: 30px;">
+        <h3>Danh sách sản phẩm thực hành:</h3>
+        <div style="display: flex; justify-content: center; gap: 15px; margin-top: 15px; flex-wrap: wrap;">
+            <a href="baitap25.html" class="btn">Xem Bài Tập 25</a>
+            <a href="baitap26.html" class="btn">Xem Bài Tập 26</a>
+            <a href="index.html" class="btn btn-success">Xem Bài Tập 27 (Website Dạy Java)</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

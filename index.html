@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hỗ Trợ Dạy Học Lập Trình Java</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <h1>☕ JAVA LEARNING PORTAL</h1>
+    <nav>
+        <ul>
+            <li><button onclick="showSection('intro')" class="active-nav" id="nav-intro">Giới thiệu</button></li>
+            <li><button onclick="showSection('theory')" id="nav-theory">Chương Học Phần</button></li>
+            <li><button onclick="showSection('practice')" id="nav-practice">Thực Hành & Thi</button></li>
+            <li><a href="trangchu27.html">Trang Cá Nhân (BT27)</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="container">
+    <!-- 1. TRANG CHÍNH: GIỚI THIỆU -->
+    <section id="sec-intro">
+        <h2>Chào mừng đến với Hệ thống Hỗ trợ Dạy và Học Môn Lập Trình Java</h2>
+        <p style="margin: 15px 0;">Website được thiết kế nhằm hỗ trợ sinh viên nắm vững kiến thức nền tảng về Java thông qua hệ thống bài giảng cô đọng, bài tập phân cấp 4 mức độ và môi trường thực hành kiểm tra trực tuyến.</p>
+        <div class="card">
+            <h3>📌 Cấu trúc học phần:</h3>
+            <ul style="margin-left: 20px; margin-top: 10px;">
+                <li><strong>Phần Lý thuyết:</strong> Bao gồm các chương học từ cơ bản đến nâng cao kèm bài tập 4 mức độ (Dễ, Trung bình, Khá, Khó) và lời giải chi tiết.</li>
+                <li><strong>Phần Thực hành (Phân quyền):</strong> Giáo viên có thể soạn đề, nhập 5 bộ test và giao đề; Sinh viên đăng nhập bằng Mã SV để làm bài Kiểm tra (1 bài) hoặc Thi (2-3 bài) và nhận điểm trực tiếp.</li>
+            </ul>
+        </div>
+        <button class="btn" onclick="showSection('theory')">Bắt đầu học ngay →</button>
+    </section>
+
+    <!-- 2. PHẦN LÝ THUYẾT & BÀI TẬP 4 MỨC -->
+    <section id="sec-theory" class="hidden">
+        <h2>Danh Sách Chương Học Phần</h2>
+        <div style="margin: 15px 0;">
+            <label><strong>Chọn Chương học:</strong></label>
+            <select id="chapter-select" onchange="renderChapter()"></select>
+        </div>
+        
+        <div id="chapter-content" class="card"></div>
+        
+        <h3 style="margin: 20px 0 10px 0;">Bài Tập Thực Hành Theo 4 Mức Độ</h3>
+        <div id="chapter-exercises"></div>
+    </section>
+
+    <!-- 3. PHẦN THỰC HÀNH (PHÂN QUYỀN GV / SV) -->
+    <section id="sec-practice" class="hidden">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 15px; margin-bottom: 20px;">
+            <h2>Khu Vực Thực Hành - Kiểm Tra & Thi</h2>
+            <div>
+                <label><strong>Vai trò hiện tại:</strong></label>
+                <select id="role-select" onchange="switchRole()" style="width: auto; margin: 0;">
+                    <option value="student">👨‍🎓 Sinh viên</option>
+                    <option value="teacher">👨‍🏫 Giáo viên</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- GIAO DIỆN GIÁO VIÊN -->
+        <div id="teacher-panel" class="hidden">
+            <div class="card">
+                <h3>➕ Tạo Bài Tập Mới & Bộ Test (5 Test x 2 điểm = 10đ)</h3>
+                <input type="text" id="new-title" placeholder="Tên bài tập (VD: Tính tổng mảng)">
+                <select id="new-diff">
+                    <option value="Dễ">Mức độ: Dễ</option>
+                    <option value="Trung bình">Mức độ: Trung bình</option>
+                    <option value="Khó">Mức độ: Khó</option>
+                </select>
+                <textarea id="new-desc" placeholder="Mô tả đề bài chi tiết..."></textarea>
+                
+                <h4>Nhập 5 bộ Test kiểm tra (Input -> Expected Output):</h4>
+                <div id="test-inputs-container"></div>
+                <button class="btn btn-success" onclick="addNewProblem()">Lưu Bài Tập Vào Hệ Thống</button>
+            </div>
+
+            <div class="card">
+                <h3>📋 Danh Sách Bài Tập & Giao Đề Cho Sinh Viên</h3>
+                <p style="font-size: 0.9rem; color: #64748b; margin-bottom: 10px;">Tick chọn các bài tập bên dưới để đưa vào danh sách đề Kiểm tra / Thi cho sinh viên:</p>
+                <div id="teacher-problem-list"></div>
+            </div>
+        </div>
+
+        <!-- GIAO DIỆN SINH VIÊN -->
+        <div id="student-panel">
+            <!-- Bước 1: Nhập thông tin & chọn chế độ -->
+            <div id="student-login-box" class="card">
+                <h3>Thông Tin Thí Sinh & Chọn Hình Thức</h3>
+                <input type="text" id="sv-name" placeholder="Nhập Họ và Tên sinh viên...">
+                <input type="text" id="sv-id" placeholder="Nhập Mã số sinh viên (VD: 2026001)...">
+                <label><strong>Chọn Phần:</strong></label>
+                <select id="exam-mode" onchange="renderProblemSelection()">
+                    <option value="kiemtra">Phần Kiểm Tra (Chọn đúng 1 bài tập)</option>
+                    <option value="thi">Phần Thi (Chọn từ 2 đến 3 bài tập)</option>
+                </select>
+
+                <div style="margin-top: 10px;">
+                    <strong>Chọn bài tập từ danh sách Giáo viên đã giao:</strong>
+                    <div id="student-problem-choices" style="margin-top: 10px;"></div>
+                </div>
+                <button class="btn" style="margin-top: 15px;" onclick="startExam()">Bắt Đầu Làm Bài</button>
+            </div>
+
+            <!-- Bước 2: Cửa sổ làm bài & Chấm điểm -->
+            <div id="student-exam-box" class="hidden">
+                <div class="card" style="background: #eff6ff; border-color: #bfdbfe;">
+                    <p id="exam-header-info" style="font-weight: bold;"></p>
+                </div>
+                <div id="exam-workspace"></div>
+                <button class="btn btn-success" onclick="submitExam()">Nộp Bài & Chấm Điểm</button>
+                <button class="btn" style="background: #64748b;" onclick="resetExam()">Quay lại</button>
+                
+                <div id="exam-result" class="card hidden" style="margin-top: 20px; border: 2px solid #16a34a;"></div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
