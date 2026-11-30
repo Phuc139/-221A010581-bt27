@@ -1,0 +1,117 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f1f5f9;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+/* Header & Navigation */
+header {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: white;
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+header h1 { font-size: 1.5rem; }
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav a, nav button {
+    color: white;
+    text-decoration: none;
+    background: none;
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+nav a:hover, nav button:hover, .active-nav {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Container chính */
+.container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+/* Các nút bấm & Form */
+.btn {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+.btn:hover { background-color: #1d4ed8; }
+.btn-success { background-color: #16a34a; }
+.btn-success:hover { background-color: #15803d; }
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0 16px 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+textarea.code-editor {
+    font-family: 'Courier New', Courier, monospace;
+    background-color: #0f172a;
+    color: #38bdf8;
+    min-height: 180px;
+}
+
+/* Card & Badge mức độ */
+.card {
+    border: 1px solid #e2e8f0;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    background: #ffffff;
+}
+
+.badge {
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: white;
+}
+.level-1 { background-color: #22c55e; } /* Dễ */
+.level-2 { background-color: #3b82f6; } /* Trung bình */
+.level-3 { background-color: #f59e0b; } /* Khá */
+.level-4 { background-color: #ef4444; } /* Khó */
+
+.hidden { display: none; }
+pre {
+    background: #f8fafc;
+    padding: 12px;
+    border-left: 4px solid #2563eb;
+    overflow-x: auto;
+    margin-top: 10px;
+}
